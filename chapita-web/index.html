@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chapita">
 <meta property="og:title" content="Chapita · Si se pierde, un toque en su chapa y vuelve a casa">
-<meta property="og:description" content="Chapa NFC para perros, impresa en 3D en dos colores. Sin batería y sin app. Diseña la tuya por 6,90 €.">
+<meta property="og:description" content="Chapa NFC para perros, impresa en 3D en dos colores. Funciona con el móvil de quien la encuentre. Diseña la tuya por 6,90 €.">
 <meta property="og:url" content="https://chapita-opal.vercel.app/">
 <meta property="og:image" content="https://chapita-opal.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -32,6 +32,7 @@
  * floor: fixed 2a 6a 7a 30a 33 34 39a 40 48 49a 50 62 63 67 76 · structural: printed (44c 44d 58 59 77)
  * redesign: full · brand kept (Italiana, verde #234536): los tres temas repartidos (sport, manifesto, formwork) no encajan con una marca de lujo limpio
  * finish-review: subagent · 8 findings · 7 resolved, 1 kept (punto en «VoxelHub · Impresiones 3D»: nombre de marca)
+ * reworded: 3 títulos (Encargos y pasos del pedido) por repetir lo ya dicho; intro en vídeo retirada a petición del cliente
  * built: the project · redesign: full · v2.0.0 */
 /* Hallmark · waive 39b · las pestañas Huella y Hueso del reproductor 3D · son controles compactos de reproductor sobre la escena, como pide el cliente */
 /* Hallmark · waive 29 · los paneles del reproductor sobre la escena 3D · el cliente pidió estos controles sobre el fondo 3D */
@@ -530,12 +531,34 @@ footer{padding-bottom:112px}
 .dseg button[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
 .dseg button:focus-visible,.dname input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .dname{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--slate)}
-.dname input{width:140px;font:600 16px/1 var(--text);padding:12px 14px;min-height:44px;border-radius:12px;border:1px solid var(--field-line);background:var(--ground);color:var(--ink)}
+.dname input{width:140px;font:600 16px/1 var(--text);padding:12px 16px;min-height:44px;border-radius:12px;border:1px solid var(--field-line);background:var(--ground);color:var(--ink)}
+
+/* Revisión «que no parezca IA» */
+.btn,.btn.sm{border-radius:6px}
+.combos button,.dseg,.canal label,.seg label{border-radius:6px}
+.dseg button{border-radius:4px}
+.atelier{border-radius:8px}
+.stage,.tile .img{border-radius:4px}
+.enc-form,dialog,.chat{border-radius:10px}
+.field input:not([type=radio]):not([type=checkbox]),.field textarea,.dname input{border-radius:6px}
+.enc-list{gap:0;border-top:1px solid var(--line)}
+.enc-list li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px}
+.enc-list li::before{content:none}
+.enc-list b{display:inline}
+@media (max-width:560px){.enc-list li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.chat-fab{padding:12px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px var(--c-chat-fab-1);font:500 14px/1 var(--text)}
+.chat-fab svg{width:18px;height:18px}
+@media (max-width:560px){.chat-fab{width:48px;height:48px;padding:0;justify-content:center}.chat-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+#coleccion{padding-top:56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:baseline}
+footer .f-brand{margin:0}
+footer .f-links{display:flex;flex-wrap:wrap;gap:12px 24px}
+@media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}.top nav a:not(#trkOpen){display:none}.top nav{order:0;width:auto;overflow:visible}.brand .by{display:none}}
 </style>
 
 <header class="topbar"><div class="wrap top">
   <a class="brand" href="#inicio">Chapita <small class="by">by VoxelHub</small></a>
-  <nav aria-label="Secciones"><a href="#por-dentro">Por dentro</a><a href="#disena">Diseña la tuya</a><a href="#coleccion">Colección</a><a href="#encargos">Encargos</a><a href="#dudas">Preguntas</a><a href="#mi-pedido" id="trkOpen">Mi pedido</a></nav>
+  <nav aria-label="Secciones"><a href="#por-dentro">Por dentro</a><a href="#coleccion">Colección</a><a href="#encargos">Encargos</a><a href="#dudas">Preguntas</a><a href="#mi-pedido" id="trkOpen">Mi pedido</a></nav>
   <a class="btn sm" href="#disena">Reservar</a>
 </div></header>
 
@@ -546,7 +569,7 @@ footer{padding-bottom:112px}
     <div class="sc-copy" id="scCopy">
       <h1>Si se pierde, un toque en su chapa y vuelve a casa</h1>
       <p class="sc-lead">Chapa NFC para perros, impresa en 3D en dos colores y sellada con resina. Quien lo encuentre acerca el móvil y le aparece tu teléfono.</p>
-      <div class="sc-ctas"><a class="btn" href="#disena">Diseña la tuya por 6,90 €</a><a class="btn ghost" href="#por-dentro">Cómo funciona</a></div>
+      <div class="sc-ctas"><a class="btn" href="#disena">Diseña la tuya, 6,90 €</a></div>
     </div>
     <div class="sc-chap" id="scChap" aria-live="polite"><span class="sc-n" id="scN"></span><b id="scT"></b><p id="scD"></p></div>
     <p class="cut-hint" id="cutHint" hidden>Baja para desmontarla · arrastra para girarla</p>
@@ -616,14 +639,9 @@ footer{padding-bottom:112px}
   </div>
   <div class="intro-b">
     <p class="lead">Elige el color principal y el de fondo, gírala para ver las dos caras y resérvala. Págala al momento con tarjeta o, si prefieres, por Bizum.</p>
-    <div class="buy"><span class="price">6,90 €</span><button class="btn" type="button" id="buy">Reservar pedido</button></div>
+    <div class="buy"><span class="price">6,90 €</span><button class="btn" type="button" id="buy">Reservar</button></div>
     <p class="choice" id="summary"></p>
     <p class="note" id="note" aria-live="polite"></p>
-    <div class="facts">
-      <span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6.5a4 4 0 0 1 0 5M9 4.5a7 7 0 0 1 0 9M12 2.5a10 10 0 0 1 0 13"/></svg>Sin batería</span>
-      <span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="1.5" width="8" height="15" rx="2"/><path d="M8 13.5h2"/></svg>Sin app</span>
-      <span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="10" r="6"/><circle cx="9" cy="3" r="1.5"/></svg>Para perros grandes</span>
-    </div>
   </div>
 
   </div>
@@ -638,7 +656,7 @@ footer{padding-bottom:112px}
           <canvas class="b" id="back" width="720" height="720" role="img" aria-label="Parte trasera de tu chapa, con el símbolo NFC"></canvas>
         </div>
       </div>
-      <p class="hint" id="hint3d" hidden>Tócala y gírala</p>
+      <p class="hint" id="hint3d" hidden>Arrastra para girarla</p>
       <button type="button" class="dl8k" id="dl8k" hidden>Imagen 8K</button>
     </div>
     <div class="pick">
@@ -654,19 +672,18 @@ footer{padding-bottom:112px}
 
 <section class="wrap sec" id="coleccion">
   <h2>La colección</h2>
-  <p class="sub">Cada chapa lleva chip NFC, resina transparente y una anilla metálica, que es la única pieza de metal.</p>
   <div class="tiles">
     <article class="tile">
       <div class="img"><canvas id="tile" width="720" height="720" role="img" aria-label="Chapa Huella"></canvas></div>
       <div class="meta"><h3>Huella</h3><span class="p">6,90 €</span></div>
       <span class="for">Para perros grandes</span>
-      <p class="desc">Huella delante y símbolo NFC detrás, en los dos colores que elijas. <a class="link" href="#">Diseñar la mía</a></p>
+      <p class="desc">Huella delante y símbolo NFC detrás, en los dos colores que elijas. <a class="link" href="#disena" id="buyPaw">Diseñar la mía</a></p>
     </article>
     <article class="tile">
       <div class="img"><img src="img/hueso.webp?v=2" alt="Chapa Hueso verde con el nombre TOBBY y dos huellas" loading="lazy"></div>
       <div class="meta"><h3>Hueso</h3><span class="p">6,90 €</span></div>
       <span class="for">Se recomienda el uso de esta chapa para perros grandes</span>
-      <p class="desc">Forma de hueso con el nombre de tu perro en relieve y dos huellas, chip NFC dentro y resina transparente. <a class="link" href="#" id="buyBone">Reservar la mía</a></p>
+      <p class="desc">Forma de hueso con el nombre de tu perro en relieve y dos huellas, chip NFC dentro y resina transparente. <a class="link" href="#disena" id="buyBone">Diseñar la mía</a></p>
     </article>
     <article class="tile">
       <div class="img">
@@ -682,7 +699,7 @@ footer{padding-bottom:112px}
   <div class="finish">
     <div>
       <h2>Color sólido y resina transparente</h2>
-      <p class="sub">Sin purpurina, sin efectos metálicos y sin adornos. El plástico conserva su color y la resina le da el brillo.</p>
+      <p class="sub">El color es el del propio plástico. Encima lleva una capa de resina transparente que lo sella y le da brillo.</p>
     </div>
     <ul class="specs">
       <li><b>Cuerpo</b><span>Plástico impreso en 3D, color sólido</span></li>
@@ -698,24 +715,24 @@ footer{padding-bottom:112px}
 <section class="wrap sec" style="padding-top:0">
   <h2>Del pedido al collar</h2>
   <ol class="steps">
-    <li><h3>Eliges sus colores</h3><p>Prueba combinaciones arriba y pide la que más te guste.</p></li>
-    <li><h3>Rellenas su ficha</h3><p>Tu teléfono, un mensaje y lo que deba saber quien lo encuentre. La chapa guarda el enlace a esa ficha.</p></li>
-    <li><h3>Alguien acerca el móvil</h3><p>Si tu perro se pierde, quien lo encuentre ve su ficha y te llama al momento.</p></li>
+    <li><h3>Eliges modelo y colores</h3><p>Huella o Hueso, y dos de los nueve colores.</p></li>
+    <li><h3>Reservas y pagas</h3><p>Con tarjeta, Apple Pay o Google Pay, o por Bizum con el código de tu pedido como concepto.</p></li>
+    <li><h3>Rellenas su ficha</h3><p>Tu teléfono y lo que deba saber quien lo encuentre. Puedes cambiarla cuando quieras sin cambiar de chapa.</p></li>
   </ol>
 </section>
 
 <section class="wrap sec encargos" id="encargos">
   <div class="enc-grid">
     <div class="enc-copy">
-      <h2>¿Tienes una idea? La imprimimos</h2>
-      <p class="sub">En <b>VoxelHub</b> diseñamos e imprimimos en 3D piezas por encargo, en plástico de color sólido y con acabados cuidados.</p>
+      <h2>También imprimimos por encargo</h2>
+      <p class="sub"><b>VoxelHub</b> es el taller que fabrica Chapita. Diseñamos e imprimimos en 3D piezas a medida, en plástico de color sólido.</p>
       <ul class="enc-list">
         <li><b>Regalos con nombre</b>Llaveros, placas y detalles personalizados.</li>
         <li><b>Figuras y decoración</b>Para casa, eventos o colecciones.</li>
         <li><b>Piezas y repuestos</b>Soportes, clips, tapas y piezas que ya no se venden.</li>
         <li><b>Prototipos y pequeñas tiradas</b>Para tiendas, marcas y emprendedores.</li>
       </ul>
-      <p class="muted enc-how">Nos cuentas tu idea, te respondemos con precio y plazo en menos de 24 horas, lo imprimimos y te lo entregamos. Si tienes una foto o un dibujo, mándanoslo por <a href="https://wa.me/34627157395?text=Hola%20VoxelHub%2C%20quiero%20un%20encargo%3A" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p class="muted enc-how">Te respondemos con precio y plazo en menos de 24 horas. Si tienes una foto o un dibujo, mándalo por <a href="https://wa.me/34627157395?text=Hola%20VoxelHub%2C%20quiero%20un%20encargo%3A" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
     <form class="enc-form" id="encForm" novalidate>
       <div class="field"><label for="e-nombre">Nombre</label><input id="e-nombre" autocomplete="name" maxlength="80" required></div>
@@ -739,9 +756,9 @@ footer{padding-bottom:112px}
     <details><summary>¿Necesita batería?</summary><p>No. El chip NFC toma la energía del propio móvil cuando se acerca, así que no hay nada que cargar ni cambiar.</p></details>
     <details><summary>¿Qué móviles pueden leerla?</summary><p>La mayoría de móviles Android con NFC y los iPhone XS o posteriores, sin instalar ninguna app.</p></details>
     <details><summary>¿Puedo cambiar los datos?</summary><p>Sí. La chapa guarda el enlace a la ficha de tu perro, así que puedes actualizar los datos sin cambiar de chapa.</p></details>
-    <details><summary>¿Qué diferencia hay entre la Huella y el Hueso?</summary><p>Las dos llevan el mismo chip NFC, resina transparente y anilla metálica, y cuestan 6,90 €. La Huella es redonda con una huella delante; el Hueso tiene forma de hueso con el nombre de tu perro en relieve y dos huellas. Se recomienda el uso de las dos para perros grandes.</p></details>
+    <details><summary>¿Qué diferencia hay entre la Huella y el Hueso?</summary><p>Las dos llevan el mismo chip NFC, resina transparente y anilla metálica. La Huella es redonda con una huella delante; el Hueso tiene forma de hueso con el nombre de tu perro en relieve y dos huellas. Se recomienda el uso de las dos para perros grandes.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>Al reservar puedes pagar al momento con tarjeta, Apple Pay o Google Pay en la página segura de Stripe. Si lo prefieres, reserva y paga por Bizum con el código de tu pedido como concepto.</p></details>
-    <details><summary>¿Cuánto cuesta el envío?</summary><p>Lo publicaremos cuando abra la tienda online.</p></details>
+    <details><summary>¿Cuánto cuesta el envío?</summary><p>El precio de la chapa no incluye el envío. Te lo indicamos según tu código postal antes de enviarla.</p></details>
   </div>
 </section>
 </main>
@@ -808,16 +825,16 @@ footer{padding-bottom:112px}
   <div class="dlg"><h2 id="ord-t">Reservas recibidas</h2><ul class="orders" id="orders"></ul><div class="dlg-actions"><button class="btn ghost" type="button" id="ord-close">Cerrar</button></div></div>
 </dialog>
 
-<button class="chat-fab" type="button" id="chatOpen"><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16.5V5.5A2.5 2.5 0 0 1 6.5 3h9A2.5 2.5 0 0 1 18 5.5v6a2.5 2.5 0 0 1-2.5 2.5H8l-4 2.5z"/></svg>¿Dudas? Pregúntanos</button>
+<button class="chat-fab" type="button" id="chatOpen" aria-label="Preguntas"><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16.5V5.5A2.5 2.5 0 0 1 6.5 3h9A2.5 2.5 0 0 1 18 5.5v6a2.5 2.5 0 0 1-2.5 2.5H8l-4 2.5z"/></svg><span>Preguntas</span></button>
 <section class="chat" id="chat" hidden aria-label="Asistente de Chapita">
-  <header><div><b>Recepcionista</b><small>Responde al momento</small></div><div class="hd-act"><button type="button" class="spk" id="spk" hidden aria-pressed="false">Voz: no</button><button type="button" id="chatClose" aria-label="Cerrar">×</button></div></header>
+  <header><div><b>Asistente de Chapita</b><small>Respuestas automáticas. Para hablar con nosotros, WhatsApp.</small></div><div class="hd-act"><button type="button" class="spk" id="spk" hidden aria-pressed="false">Voz: no</button><button type="button" id="chatClose" aria-label="Cerrar">×</button></div></header>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="quick" id="quick"><button type="button">¿Cuánto cuesta?</button><button type="button">¿Qué colores hay?</button><button type="button">Quiero reservar</button></div>
   <form id="chatForm"><button type="button" class="mic" id="micBtn" hidden aria-label="Hablar con la recepcionista" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button><input id="chatIn" autocomplete="off" placeholder="Escribe tu pregunta" maxlength="500" aria-label="Tu mensaje"><button type="submit">Enviar</button></form>
 </section>
 <button class="owner-fab" type="button" id="ownerBtn" hidden>Reservas</button>
 
-<footer><div class="wrap"><span><b>VoxelHub · Impresiones 3D</b></span><span>Chapita, chapas NFC para perros</span><a href="mailto:garciatellomarc@gmail.com">garciatellomarc@gmail.com</a><a href="#mi-pedido" class="trk-link">Consultar mi pedido</a><a href="/privacidad.html">Privacidad</a><a href="/condiciones.html">Condiciones de compra</a></div></footer>
+<footer><div class="wrap"><p class="f-brand">Chapita es una marca de VoxelHub, impresión 3D.</p><nav class="f-links" aria-label="Pie"><a href="mailto:garciatellomarc@gmail.com">Escríbenos</a><a href="#mi-pedido" class="trk-link">Consultar mi pedido</a><a href="/privacidad.html">Privacidad</a><a href="/condiciones.html">Condiciones de compra</a></nav></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
@@ -839,7 +856,7 @@ const COLORS=[
 ];
 const CMAP=Object.fromEntries(COLORS.map(c=>[c[0],c]));
 const COMBOS=[
-  ['Azul y blanco',{a:'marino',b:'marfil'}],['Negro y amarillo',{a:'onix',b:'arena'}],
+  ['Negro y blanco',{a:'onix',b:'marfil'}],['Azul y blanco',{a:'marino',b:'marfil'}],['Negro y amarillo',{a:'onix',b:'arena'}],
   ['Rojo y blanco',{a:'burdeos',b:'marfil'}],['Rosa y negro',{a:'rosa',b:'onix'}],
   ['Verde y blanco',{a:'ingles',b:'marfil'}],['Naranja y azul',{a:'terracota',b:'marino'}],
   ['Morado y amarillo',{a:'lavanda',b:'arena'}]
@@ -891,7 +908,7 @@ COMBOS.forEach(([n,p],i)=>{const b=document.createElement('button');b.type='butt
 function face(f){$('flip').classList.toggle('back',f==='b');}
 $('flip').addEventListener('click',()=>face($('flip').classList.contains('back')?'f':'b'));
 document.querySelector('.tile .link').setAttribute('href','#disena');
-document.getElementById('buyBone').addEventListener('click',e=>{e.preventDefault();window.__bone=true;document.getElementById('buy').click();});
+[['buyBone','hueso'],['buyPaw','huella']].forEach(([id,m])=>document.getElementById(id).addEventListener('click',e=>{e.preventDefault();const b=document.querySelector('.dseg button[data-m='+m+']');if(b&&!document.getElementById('dModelRow').hidden)b.click();else if(m==='hueso'){window.__bone=true;document.getElementById('buy').click();return;}document.getElementById('disena').scrollIntoView({behavior:'smooth'});}));
 
 
 // ---------- Reservas (db) y asistente (sample) ----------
@@ -1145,9 +1162,9 @@ function applyColors(t){
 }
 function answer(raw){
   const t=norm(raw);
-  if(/^(hola|buenas|hey|buenos dias|buenas tardes|buenas noches)\b/.test(t)&&t.length<25) return {r:'¡Hola! 🐾 Soy el asistente de Chapita. Te ayudo con precios, colores, cómo funciona la chapa y a reservar la tuya.',c:MAIN_CHIPS};
+  if(/^(hola|buenas|hey|buenos dias|buenas tardes|buenas noches)\b/.test(t)&&t.length<25) return {r:'Hola. Te ayudo con precios, colores, cómo funciona la chapa y reservas. ¿Qué quieres saber?',c:MAIN_CHIPS};
   if(has(t,'gracias','genial','perfecto','vale gracias')) return {r:'¡A ti! Si necesitas algo más, aquí estoy. 🐶',c:MAIN_CHIPS};
-  if(has(t,'adios','hasta luego','chao')) return {r:'¡Hasta pronto! Un saludo a tu perro. 🐾',c:[]};
+  if(has(t,'adios','hasta luego','chao')) return {r:'Hasta pronto. Un saludo a tu perro.',c:[]};
   if(has(t,'reserv','comprar','pedir','encargar','quiero una','quiero la','quiero dos','hacer un pedido')) return 'reserve';
   if(has(t,'hueso')) return {r:'¡La Chapa Hueso ya está disponible! Cuesta 6,90 €, lleva el nombre de tu perro en relieve y dos huellas, con chip NFC y resina. Se recomienda el uso de esta chapa para perros grandes. Para pedirla, dime «quiero reservar» y elige Hueso.',c:['Quiero reservar','¿Qué colores hay?']};
   if(has(t,'nuevo','modelos','otros model','otra forma')) return {r:'Estamos preparando nuevos modelos. Ahora mismo puedes reservar la Chapa Huella y la Chapa Hueso.',c:MAIN_CHIPS};
@@ -1217,7 +1234,7 @@ async function ask(text){
     }
   }finally{busy=false;}
 }
-$('chatOpen').onclick=()=>{$('chat').hidden=false;$('chatOpen').hidden=true;if(!log.children.length){bubble('bot','¡Hola! 🐾 Soy el asistente de Chapita. Te ayudo con precios, colores y a reservar tu Chapa Huella. ¿Qué necesitas?');chips(MAIN_CHIPS);}$('chatIn').focus();};
+$('chatOpen').onclick=()=>{$('chat').hidden=false;$('chatOpen').hidden=true;if(!log.children.length){bubble('bot','Hola. Te ayudo con precios, colores y reservas. ¿Qué quieres saber?');chips(MAIN_CHIPS);}$('chatIn').focus();};
 
 // Modo voz: dictado (habla el cliente) y voz (contesta la recepcionista)
 let dict=null, tts=null, speakOn=false, listening=false, baseTxt='', autoSend=false;
@@ -1712,7 +1729,7 @@ Promise.all([loadZones('huella'),loadZones('nfc')]).then(()=>{render();openOrder
   new IntersectionObserver(es=>{fab.classList.toggle('away',es[0].intersectionRatio>0.35);},{threshold:[0,0.35,0.6]}).observe(stage);
   buildUI(); resize(); ui(); requestAnimationFrame(frame);
   function colors(a,b){const m=models.huella;m.A.color.set(a).convertSRGBToLinear();m.B.color.set(b).convertSRGBToLinear();}
-  window.cut3d={colors};
+  window.cut3d={colors}; try{colors(CMAP[state.a][2],CMAP[state.b][2]);}catch(e){}
   if(typeof state!=='undefined'&&typeof CMAP!=='undefined') colors(CMAP[state.a][2],CMAP[state.b][2]);
 })();
 </script>
