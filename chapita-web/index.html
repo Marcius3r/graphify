@@ -22,39 +22,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<!-- Intro en vídeo: se muestra como máximo una vez cada 5 horas por visitante -->
-<style>
-.intro-ov{position:fixed;inset:0;overflow:hidden;z-index:100;background:var(--c-intro-ov-1);display:grid;place-items:center;transition:opacity .7s ease}
-.intro-ov.out{opacity:0;pointer-events:none}
-.intro-ov video{width:100%;height:100%;object-fit:cover}
-@media (max-aspect-ratio:1/1){.intro-ov video{object-fit:contain;position:relative;z-index:1}.intro-ov::before{content:'';position:absolute;inset:-40px;background:url(/video/intro-poster.jpg) center/cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}}
-.intro-ov-bar{z-index:2}
-.intro-ov-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.intro-ov-bar button{font:600 14px/1 'Instrument Sans',system-ui,sans-serif;padding:12px 16px;border-radius:999px;border:1px solid var(--c-intro-ov-bar-1);background:var(--c-intro-ov-bar-2);color:var(--c-ph-screen-4);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-html.intro-on,html.intro-on body{overflow:clip}
-</style>
-<div class="intro-ov" id="intro" hidden aria-label="Intro de Chapita">
-  <video id="introV" muted playsinline preload="auto" poster="/video/intro-poster.jpg"><source src="/video/intro.mp4" type="video/mp4"></video>
-  <div class="intro-ov-bar"><button type="button" id="introSound">Activar sonido</button><button type="button" id="introSkip">Saltar intro</button></div>
-</div>
-<script>
-(function(){
-  var KEY='chapita-intro-visto', CADA=5*3600e3, last=0;
-  try{ last=+localStorage.getItem(KEY)||0; }catch(e){}
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var forzar=/[?&]intro\b/.test(location.search);
-  if(!forzar&&(Date.now()-last<CADA||reduce)) return;
-  var box=document.getElementById('intro'), v=document.getElementById('introV'), done=false;
-  try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){}
-  document.documentElement.classList.add('intro-on'); box.hidden=false;
-  function cerrar(){ if(done) return; done=true; box.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(function(){ box.remove(); },750); }
-  v.addEventListener('ended',cerrar); v.addEventListener('error',cerrar);
-  document.getElementById('introSkip').onclick=cerrar;
-  document.getElementById('introSound').onclick=function(){ v.muted=!v.muted; this.textContent=v.muted?'Activar sonido':'Silenciar'; if(v.paused) v.play().catch(function(){}); };
-  var p=v.play(); if(p&&p.catch) p.catch(function(){ setTimeout(cerrar,4000); });
-  setTimeout(cerrar,16000); // red de seguridad: nunca bloquea la web
-})();
-</script>
 <title>Chapita NFC</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,9 +100,6 @@ html.intro-on,html.intro-on body{overflow:clip}
   --c-pay-banner-1:#7a2e27;
   --c-msg-1:#a3392f;
   --c-chat-fab-1:rgba(10,15,12,.28);
-  --c-intro-ov-1:#05070a;
-  --c-intro-ov-bar-1:rgba(255,255,255,.35);
-  --c-intro-ov-bar-2:rgba(10,12,14,.55);
 }
 :root{
   --ground:#eceeea; --panel:#e2e5df; --paper:#f6f7f4; --ink:#23272b; --slate:#5d6267; --line:#d5d8d2; --field-line:#80877f;
